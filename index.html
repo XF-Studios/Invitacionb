@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="rama" viewBox="0 0 120 40"><path d="M2 28 Q60 30 118 14" fill="none" stroke="currentColor" stroke-width="1.5"/><g fill="currentColor"><ellipse cx="10" cy="21.8" rx="7" ry="3" transform="rotate(-30 10 21.8)"/><ellipse cx="24" cy="30.2" rx="7" ry="3" transform="rotate(30 24 30.2)"/><ellipse cx="38" cy="18.5" rx="7" ry="3" transform="rotate(-30 38 18.5)"/><ellipse cx="52" cy="26.8" rx="7" ry="3" transform="rotate(30 52 26.8)"/><ellipse cx="66" cy="15.2" rx="7" ry="3" transform="rotate(-30 66 15.2)"/><ellipse cx="80" cy="23.5" rx="7" ry="3" transform="rotate(30 80 23.5)"/><ellipse cx="94" cy="11.8" rx="7" ry="3" transform="rotate(-30 94 11.8)"/><ellipse cx="108" cy="20.2" rx="7" ry="3" transform="rotate(30 108 20.2)"/><ellipse cx="116" cy="12" rx="7" ry="3" transform="rotate(-20 116 12)"/></g></symbol></svg>
 <div id="puerta">
   <div class="interior"></div>
   <div class="lado izq"></div>
@@ -24,15 +25,8 @@
   <section class="portada">
     <div class="foto" id="fotoPortada"></div>
     <div class="info">
-      <div class="arriba">
-        <p class="script titulo">Mis XV</p>
-      </div>
-      <div class="medio">
-        <h1 class="nombre-serif" id="nombre"></h1>
-        <p class="fecha-hora"><span id="fechaTexto"></span> · <span id="horaTexto"></span></p>
-        <p class="bienvenida serif" id="bienvenida"></p>
-      </div>
       <div class="abajo">
+        <h1 class="nombre-serif" id="nombre"></h1>
         <p class="mini">Invitación formal a continuación</p>
         <div class="flecha">⌄</div>
       </div>
@@ -48,6 +42,30 @@
       <div><b id="cm">0</b><span>Min</span></div>
       <div><b id="cs">0</b><span>Seg</span></div>
     </div>
+  </section>
+
+  <section class="invitacion rev">
+    <span class="marca">XV</span>
+    <div class="marco">
+      <span class="esq tl"></span>
+      <span class="esq tr"></span>
+      <span class="esq bl"></span>
+      <span class="esq br"></span>
+      <div class="insignia">XV</div>
+      <h2 class="script">Mis XV años</h2>
+      <p class="mensaje" id="mensajeBendicion"></p>
+      <div class="laurel"><svg><use href="#rama"/></svg><i></i><svg class="esp"><use href="#rama"/></svg></div>
+      <h3 class="script subtitulo">Mis Padres</h3>
+      <div class="nombres" id="listaPadres"></div>
+      <div class="laurel"><svg><use href="#rama"/></svg><i></i><svg class="esp"><use href="#rama"/></svg></div>
+      <h3 class="script subtitulo">Mis Padrinos</h3>
+      <div class="nombres" id="listaPadrinos"></div>
+    </div>
+    <p class="honor" id="textoInvitacion"></p>
+    <p class="dia-semana" id="diaSemana"></p>
+    <p class="dia-numero" id="diaNumero"></p>
+    <p class="mes" id="mesNombre"></p>
+    <p class="anio" id="anioNumero"></p>
   </section>
 
   <section class="rev">
@@ -102,6 +120,13 @@
     <div class="linea"></div>
     <div class="mini" style="color:var(--oro)">XV</div>
   </section>
+  <footer class="pie">
+    <div class="linea"></div>
+    <p class="mini">Invitación digital creada por</p>
+    <p class="estudio" id="estudioNombre"></p>
+    <p class="pie-texto serif">¿Quieres una invitación como esta? Contrátanos.</p>
+    <p class="telefono" id="estudioTelefono"></p>
+  </footer>
 </main>
 
 <script src="script.js?v=2"></script>

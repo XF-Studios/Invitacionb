@@ -357,20 +357,12 @@ h2 {
   min-height: 100svh;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
   padding: calc(130px + env(safe-area-inset-top, 0px)) 24px 48px;
   opacity: 0;
   transform: translateY(16px);
   transition: opacity 1.2s 0.3s, transform 1.2s 0.3s;
-}
-
-.titulo {
-  font-size: clamp(72px, 24vw, 112px);
-  line-height: 0.9;
-  color: #fff;
-  transform: rotate(-4deg);
-  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
 }
 
 .nombre-serif {
@@ -380,12 +372,8 @@ h2 {
   color: #fff;
 }
 
-.fecha-hora {
-  margin-top: 26px;
-  font: 600 18px 'Cormorant Garamond', Georgia, serif;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--oro-claro);
+.abajo .nombre-serif {
+  margin-bottom: 24px;
 }
 
 .portada.activa .info {
@@ -404,14 +392,6 @@ h2 {
   font-size: 22px;
   letter-spacing: 0.14em;
   color: var(--oro-claro);
-}
-
-.bienvenida {
-  margin: 18px auto 0;
-  max-width: 300px;
-  font-size: 19px;
-  font-style: italic;
-  color: var(--plata);
 }
 
 .flecha {
@@ -597,4 +577,249 @@ h2 {
     opacity: 1;
     transform: none;
   }
+}
+
+
+.marco {
+  position: relative;
+  margin-top: 30px;
+  padding: 56px 24px 40px;
+  border: 1px solid var(--oro);
+  border-radius: 30px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(201, 164, 92, 0.12), transparent 70%),
+    rgba(20, 32, 26, 0.6);
+  box-shadow: 0 0 0 6px var(--noche), 0 0 0 7px rgba(201, 164, 92, 0.5);
+}
+
+.marco h2 {
+  font-size: clamp(44px, 13vw, 58px);
+}
+
+.mensaje {
+  margin: 14px 0 26px;
+  font-size: 12.5px;
+  line-height: 1.9;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texto);
+}
+
+.subtitulo {
+  margin: 22px 0 8px;
+  font-size: 38px;
+  font-weight: 400;
+  color: var(--oro-claro);
+}
+
+.nombres p {
+  font: 500 17px 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: 0.05em;
+}
+
+.honor {
+  max-width: 300px;
+  margin: 56px auto 18px;
+  font-size: 12.5px;
+  line-height: 1.9;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--plata);
+}
+
+.dia-semana {
+  font: 500 clamp(44px, 14vw, 60px) / 1.1 'Cormorant Garamond', Georgia, serif;
+  color: #fff;
+}
+
+.mes {
+  margin-top: -4px;
+  font: 500 clamp(38px, 12vw, 52px) / 1.1 'Cormorant Garamond', Georgia, serif;
+  color: #fff;
+}
+
+.dia-numero,
+.anio {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 600;
+  background: linear-gradient(110deg, #8a6a2a 0%, var(--oro) 25%, #fff3c4 45%, var(--oro) 55%, #8a6a2a 80%);
+  background-size: 250% 100%;
+  animation: destello 5s ease-in-out infinite alternate;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.dia-numero {
+  font-size: clamp(110px, 38vw, 170px);
+  line-height: 1;
+}
+
+.anio {
+  font-size: clamp(64px, 22vw, 100px);
+  line-height: 1.1;
+}
+
+
+.invitacion {
+  isolation: isolate;
+}
+
+.invitacion::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 22%, rgba(201, 164, 92, 0.1), transparent 60%),
+    linear-gradient(180deg, transparent, rgba(31, 48, 37, 0.7) 30%, rgba(31, 48, 37, 0.7) 70%, transparent);
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 22%, #000 78%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 22%, #000 78%, transparent);
+}
+
+.marca {
+  position: absolute;
+  left: 50%;
+  top: 24%;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+  font: 600 300px / 1 'Cormorant Garamond', Georgia, serif;
+  color: rgba(201, 164, 92, 0.05);
+  pointer-events: none;
+  user-select: none;
+}
+
+.marco > * {
+  position: relative;
+}
+
+.insignia {
+  position: absolute !important;
+  left: 50%;
+  top: -30px;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 35% 30%, #f3e0a6, #d6b25e 55%, #a47e30);
+  color: #5a4515;
+  font: 600 24px / 1 'Cormorant Garamond', Georgia, serif;
+  box-shadow: 0 0 0 5px var(--noche), 0 6px 16px rgba(0, 0, 0, 0.5);
+}
+
+.esq {
+  position: absolute !important;
+  width: 48px;
+  height: 48px;
+  background: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23c9a45c' stroke-width='1.5'%3E%3Cpath d='M2 46V14Q2 2 14 2H46'/%3E%3Cpath d='M10 46V20Q10 10 20 10H46' opacity='.5'/%3E%3Ccircle cx='6' cy='6' r='2' fill='%23c9a45c'/%3E%3C/svg%3E") no-repeat center / contain;
+  pointer-events: none;
+}
+
+.esq.tl { top: 12px; left: 12px; }
+.esq.tr { top: 12px; right: 12px; transform: scaleX(-1); }
+.esq.bl { bottom: 12px; left: 12px; transform: scaleY(-1); }
+.esq.br { bottom: 12px; right: 12px; transform: scale(-1, -1); }
+
+.laurel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 26px 0 6px;
+}
+
+.laurel svg {
+  width: 92px;
+  height: 32px;
+  color: var(--oro);
+}
+
+.laurel svg.esp {
+  transform: scaleX(-1);
+}
+
+.laurel i {
+  width: 9px;
+  height: 9px;
+  background: var(--oro);
+  transform: rotate(45deg);
+}
+
+.dia-semana,
+.mes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.dia-semana::before,
+.mes::before {
+  content: "";
+  flex: 0 0 40px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--oro));
+}
+
+.dia-semana::after,
+.mes::after {
+  content: "";
+  flex: 0 0 40px;
+  height: 1px;
+  background: linear-gradient(270deg, transparent, var(--oro));
+}
+
+.brillo {
+  position: absolute;
+  background: var(--oro-claro);
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  opacity: 0;
+  pointer-events: none;
+  animation: brilla 3s ease-in-out infinite;
+}
+
+@keyframes brilla {
+  0%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); }
+  50% { opacity: 0.9; transform: scale(1) rotate(45deg); }
+}
+
+@keyframes destello {
+  from { background-position: 100% 0; }
+  to { background-position: 0% 0; }
+}
+
+
+.pie {
+  padding: 56px 28px calc(48px + env(safe-area-inset-bottom, 0px));
+  text-align: center;
+  background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.35));
+}
+
+.pie .linea {
+  margin-bottom: 26px;
+}
+
+.estudio {
+  margin: 6px 0 14px;
+  font: 600 34px / 1.1 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--oro-claro);
+}
+
+.pie-texto {
+  margin-bottom: 20px;
+  font-size: 19px;
+  color: var(--plata);
+}
+
+.telefono {
+  margin-top: 4px;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  color: var(--plata);
 }
