@@ -130,7 +130,7 @@ h2 {
   text-align: center;
   padding: 24px;
   background: radial-gradient(circle at 50% 30%, var(--azul), var(--noche) 70%);
-  transition: opacity 1.8s ease, visibility 1.8s;
+  transition: opacity 1s ease, visibility 1s;
 }
 
 #puerta.off {
@@ -193,7 +193,7 @@ h2 {
   background: linear-gradient(180deg, #62775b, #4d5f48);
   clip-path: polygon(0 0, 100% 0, 50% 56%);
   transform-origin: top;
-  transition: transform 1.5s cubic-bezier(0.45, 0, 0.2, 1) 0.4s;
+  transition: transform 0.9s cubic-bezier(0.45, 0, 0.2, 1) 0.1s;
 }
 
 .sello {
@@ -320,10 +320,10 @@ h2 {
   flex-direction: column;
   justify-content: space-between;
   align-items: center;
-  padding: calc(64px + env(safe-area-inset-top, 0px)) 24px 40px;
+  padding: calc(130px + env(safe-area-inset-top, 0px)) 24px 48px;
   opacity: 0;
   transform: translateY(16px);
-  transition: opacity 1.6s 0.8s, transform 1.6s 0.8s;
+  transition: opacity 1.2s 0.3s, transform 1.2s 0.3s;
 }
 
 .titulo {
