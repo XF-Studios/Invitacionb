@@ -139,7 +139,7 @@ h2 {
 }
 
 #puerta {
-  background: #3f4f3b;
+  background: transparent;
   perspective: 1200px;
   padding: 0;
   gap: 0;
@@ -165,7 +165,7 @@ h2 {
 .interior {
   z-index: 1;
   background: #2a3827;
-  clip-path: polygon(0 0, 100% 0, 50% 56%);
+  transition: opacity 0.8s ease 0.3s;
 }
 
 .lado {
@@ -193,7 +193,7 @@ h2 {
   background: linear-gradient(180deg, #62775b, #4d5f48);
   clip-path: polygon(0 0, 100% 0, 50% 56%);
   transform-origin: top;
-  transition: transform 0.9s cubic-bezier(0.45, 0, 0.2, 1) 0.1s;
+  transition: transform 0.8s cubic-bezier(0.45, 0, 0.2, 1);
 }
 
 .sello {
@@ -250,6 +250,45 @@ h2 {
 }
 
 .abriendo .toca {
+  opacity: 0;
+}
+
+.lado.izq {
+  transform-origin: left center;
+  transition: transform 0.8s cubic-bezier(0.45, 0, 0.2, 1) 0.15s;
+}
+
+.lado.der {
+  transform-origin: right center;
+  transition: transform 0.8s cubic-bezier(0.45, 0, 0.2, 1) 0.15s;
+}
+
+.base-inf {
+  transform-origin: bottom center;
+  transition: transform 0.8s cubic-bezier(0.45, 0, 0.2, 1) 0.3s;
+}
+
+#puerta::after {
+  transition: opacity 0.5s;
+}
+
+.abriendo .lado.izq {
+  transform: rotateY(-180deg);
+}
+
+.abriendo .lado.der {
+  transform: rotateY(180deg);
+}
+
+.abriendo .base-inf {
+  transform: rotateX(-180deg);
+}
+
+.abriendo .interior {
+  opacity: 0;
+}
+
+.abriendo::after {
   opacity: 0;
 }
 

@@ -335,11 +335,11 @@ function iniciarBotonesDeMusica() {
     setTimeout(() => {
       document.body.classList.add("abierto");
       document.querySelector(".portada").classList.add("activa");
-    }, 1400);
+    }, 600);
 
     setTimeout(() => {
       $("puerta").classList.add("off");
-    }, 2400);
+    }, 1200);
   };
 }
 
