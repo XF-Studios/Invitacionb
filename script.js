@@ -1,7 +1,10 @@
 const CONFIG = {
   nombre: "Nombre del Festejado",
   fechaEvento: "2027-03-20T17:00:00",
-  bienvenida: "Hoy cumplo un sueño y quiero compartirlo contigo.",
+  mensaje: "Con la bendición de Dios y el amor que me han dado mis padres, me siento feliz de llegar a este momento de mi vida y poder hacer realidad este sueño.",
+  padres: ["Nombre del papá", "Nombre de la mamá"],
+  padrinos: ["Nombre del padrino", "Nombre de la madrina"],
+  textoInvitacion: "Tenemos el honor de invitarlos a la ceremonia por el XV aniversario de nuestro hijo, el día:",
 
   fotoPortada: "",
   fotos: [],
@@ -29,7 +32,12 @@ const CONFIG = {
   whatsapp: "520000000000",
   mensajeWhatsapp: "Hola, confirmo mi asistencia a los XV años de {nombre}. Somos {personas} persona(s).",
   rsvpTexto: "Tu presencia hará este día aún más especial. Confírmala antes de la fecha del evento.",
-  gracias: "Gracias por acompañarme en este día tan especial."
+  gracias: "Gracias por acompañarme en este día tan especial.",
+
+  estudio: {
+    nombre: "XF Studios",
+    telefono: "6671540584"
+  }
 };
 
 
@@ -76,6 +84,15 @@ function crearLinkWhatsapp() {
 }
 
 
+function llenarLista(id, nombres) {
+  nombres.forEach((nombre) => {
+    const linea = document.createElement("p");
+    linea.textContent = nombre;
+    $(id).appendChild(linea);
+  });
+}
+
+
 function llenarTextos() {
   const fechaLarga = fechaEvento.toLocaleDateString("es-MX", {
     day: "numeric",
@@ -85,11 +102,19 @@ function llenarTextos() {
 
   $("nombre").textContent = CONFIG.nombre;
   $("nombreFinal").textContent = CONFIG.nombre;
-  $("fechaTexto").textContent = fechaLarga;
-  $("horaTexto").textContent = fechaEvento.toLocaleTimeString("es-MX", { hour: "numeric", minute: "2-digit" });
   $("fechaFinal").textContent = fechaLarga;
-  $("bienvenida").textContent = CONFIG.bienvenida;
   $("gracias").textContent = CONFIG.gracias;
+
+  $("mensajeBendicion").textContent = CONFIG.mensaje;
+  $("textoInvitacion").textContent = CONFIG.textoInvitacion;
+  llenarLista("listaPadres", CONFIG.padres);
+  llenarLista("listaPadrinos", CONFIG.padrinos);
+
+  const primeraMayuscula = (texto) => texto.charAt(0).toUpperCase() + texto.slice(1);
+  $("diaSemana").textContent = primeraMayuscula(fechaEvento.toLocaleDateString("es-MX", { weekday: "long" }));
+  $("diaNumero").textContent = fechaEvento.getDate();
+  $("mesNombre").textContent = primeraMayuscula(fechaEvento.toLocaleDateString("es-MX", { month: "long" }));
+  $("anioNumero").textContent = fechaEvento.getFullYear();
   $("rsvpTexto").textContent = CONFIG.rsvpTexto;
 
   $("fotoPortada").style.backgroundImage = `url("${CONFIG.fotoPortada || crearFotoProvisional(1)}")`;
@@ -108,6 +133,10 @@ function llenarTextos() {
   $("vestNota").textContent = CONFIG.vestimenta.nota;
 
   $("rsvp").href = crearLinkWhatsapp();
+
+  const telefono = CONFIG.estudio.telefono;
+  $("estudioNombre").textContent = CONFIG.estudio.nombre;
+  $("estudioTelefono").textContent = telefono.replace(/(\d{3})(\d{3})(\d{4})/, "$1 $2 $3");
 }
 
 
@@ -344,8 +373,36 @@ function iniciarBotonesDeMusica() {
 }
 
 
+function crearBrillos() {
+  const posiciones = [
+    [8, 6, 10, 0],
+    [90, 10, 14, 1.2],
+    [14, 34, 8, 2.1],
+    [86, 42, 12, 0.6],
+    [6, 68, 12, 1.7],
+    [93, 76, 9, 2.6],
+    [20, 94, 13, 0.9],
+    [80, 96, 10, 2.2]
+  ];
+
+  document.querySelectorAll("main section").forEach((seccion, indice) => {
+    posiciones.forEach(([izquierda, arriba, tamano, retraso]) => {
+      const brillo = document.createElement("span");
+      brillo.className = "brillo";
+      brillo.style.left = ((izquierda + indice * 23) % 92) + 2 + "%";
+      brillo.style.top = ((arriba + indice * 11) % 92) + 2 + "%";
+      brillo.style.width = tamano + "px";
+      brillo.style.height = tamano + "px";
+      brillo.style.animationDelay = retraso + indice * 0.4 + "s";
+      seccion.appendChild(brillo);
+    });
+  });
+}
+
+
 llenarTextos();
 iniciarContador();
 iniciarCarrusel();
 iniciarAparicionAlDeslizar();
 iniciarBotonesDeMusica();
+crearBrillos();
