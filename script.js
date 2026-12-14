@@ -12,7 +12,7 @@ const CONFIG = {
 
   iglesia: {
     nombre: "Nombre de la iglesia",
-    direccion: "Calle y número, Ciudad",
+    direccion: "Calle y número, Cgjdfpiudad",
     hora: "5:00 PM",
     mapa: ""
   },
